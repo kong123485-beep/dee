@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PCG 睇價</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei",sans-serif;background:#f6f8fa;color:#222;margin:0;padding:16px}
+.card{background:#fff;border-radius:16px;padding:20px;max-width:480px;margin:auto;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+h1{font-size:22px;margin:0 0 4px} .sub{color:#666;font-size:14px}
+.price{font-size:56px;font-weight:800;margin:14px 0 0}
+.pnl{font-size:20px;font-weight:700;margin:6px 0 14px}
+.up{color:#d32f2f}.down{color:#1a7f37}.flat{color:#666}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #eee;font-size:16px}
+input{width:100%;padding:10px;font-size:16px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
+button{width:100%;padding:12px;font-size:17px;border:0;border-radius:12px;background:#222;color:#fff;margin-top:10px}
+.alert{background:#fff3cd;border:1px solid #ffdf7e;border-radius:12px;padding:12px;margin-top:12px;display:none;font-size:16px}
+.note{color:#888;font-size:13px;margin-top:12px;line-height:1.6}
+#statusBox{background:#f1f3f5;border-radius:10px;padding:10px;margin-top:12px;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.manual{margin-top:12px;display:flex;gap:8px}
+.manual input{flex:1}
+.manual button{width:90px;margin:0;background:#eee;color:#222}
+</style></head>
+<body><div class="card">
+<h1>PCG 睇價 📈</h1><div class="sub">PG&E · 長揸版 · 每60秒自動更新 · 已加 Google Finance</div>
+<div class="price" id="price">--</div>
+<div class="pnl" id="pnl">載入中...</div>
+<div class="row"><span>你的入價</span><b>$14.725 x 8股</b></div>
+<div class="row"><span>總成本</span><b>$117.80</b></div>
+<div class="row"><span>最後更新</span><span id="time">--</span></div>
+<div class="row"><span>數據來源</span><span id="source">--</span></div>
+<label style="display:block;margin-top:14px">加倉提醒價 ≤ <input id="low" type="number" step="0.01" value="13.50"></label>
+<label style="display:block;margin-top:10px">減倉提醒價 ≥ <input id="high" type="number" step="0.01" value="18.00"></label>
+<button onclick="check()">立即更新</button>
+<button onclick="toggleSound()" id="soundBtn" style="background:#eee;color:#222">🔔 開啟到價提示音</button>
+<div class="alert" id="alertBox"></div>
+<div id="statusBox">狀態：準備攞價...</div>
+<div class="manual"><input id="manualPrice" type="number" step="0.01" placeholder="手動輸入價，例如 14.65"><button onclick="useManual()">用呢個價</button></div>
+<div class="note">點解之前冇 Google？因為 Google Finance 冇公開 API，瀏覽器唔可以直接問佢攞價，一定要經代理去爬網頁先得，唔穩定，所以之前只用 Stooq / Yahoo。而家呢版已將 Google Finance 加返入去做第一來源，失敗會自動跌落去 Stooq / Yahoo。</div>
+</div>
+<script>
+const BUY=14.725, SHARES=8;
+let soundOn=false, alertedLow=false, alertedHigh=false, busy=false;
+function setStatus(t){ document.getElementById('statusBox').textContent='狀態：'+t; }
+function toggleSound(){ soundOn=!soundOn; document.getElementById('soundBtn').textContent = soundOn ? '🔔 提示音已開' : '🔔 開啟到價提示音'; if(soundOn) beep(); }
+function beep(){ try{ const c=new (window.AudioContext||window.webkitAudioContext)(); [0,0.25,0.5].forEach(t=>{ const o=c.createOscillator(), g=c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value=880; o.start(c.currentTime+t); o.stop(c.currentTime+t+0.15); }); }catch(e){} }
+function showPrice(price, source){
+  const now = new Date().toLocaleTimeString('zh-HK');
+  document.getElementById('time').textContent = now;
+  document.getElementById('source').textContent = source;
+  const pnl=(price-BUY)*SHARES, pct=(price/BUY-1)*100;
+  document.getElementById('price').textContent='$'+price.toFixed(3);
+  const pnlEl=document.getElementById('pnl'); pnlEl.textContent=(pnl>=0?'+$':'-$')+Math.abs(pnl).toFixed(2)+' ('+(pct>=0?'+':'')+pct.toFixed(2)+'%)';
+  pnlEl.className='pnl '+(pnl>0?'up':pnl<0?'down':'flat');
+  const low=parseFloat(document.getElementById('low').value), high=parseFloat(document.getElementById('high').value);
+  const box=document.getElementById('alertBox');
+  if(price<=low && !alertedLow){ box.style.display='block'; box.textContent='🔔 到價! PCG 跌到 $'+price.toFixed(3)+' ≤ $'+low+'，可考慮加倉!'; setStatus('已到加倉位，來源：'+source); if(soundOn) beep(); alertedLow=true; }
+  else if(price>=high && !alertedHigh){ box.style.display='block'; box.textContent='🔔 到價! PCG 升到 $'+price.toFixed(3)+' ≥ $'+high+'，可考慮減一半!'; setStatus('已到減倉位，來源：'+source); if(soundOn) beep(); alertedHigh=true; }
+  else { setStatus('成功攞價，來源：'+source+'\n未到價，繼續揸\n下次 60 秒後自動更新'); if(price>low) alertedLow=false; if(price<high) alertedHigh=false; }
+}
+function useManual(){
+  const v=parseFloat(document.getElementById('manualPrice').value);
+  if(!v){ alert('請先輸入價錢'); return; }
+  showPrice(v, '手動輸入');
+}
+async function fetchTimeout(url, ms){
+  const ctrl=new AbortController(); const timer=setTimeout(()=>ctrl.abort(), ms);
+  try{ const r=await fetch(url,{signal:ctrl.signal}); if(!r.ok) throw new Error('HTTP '+r.status); return await r.text(); }
+  finally{ clearTimeout(timer); }
+}
+function parseStooq(t){
+  const lines=t.trim().split('\n'); if(lines.length<2) throw new Error('無數據');
+  const parts=lines[lines.length-1].split(','); const p=parseFloat(parts[6]);
+  if(!p||p<=0) throw new Error('格式唔啱'); return p;
+}
+function parseYahoo(t){
+  let j; try{ j=JSON.parse(t); }catch(e){ j=JSON.parse(JSON.parse(t).contents); }
+  const p=j.chart.result[0].meta.regularMarketPrice; if(!p) throw new Error('無價錢'); return p;
+}
+function parseGoogle(t){
+  // Google Finance 網頁入面個價係 <div class="YMlKec fxKbKc">$14.65</div> 呢種格式
+  let m = t.match(/YMlKec[^>]*>\s*\$?([0-9,]+\.[0-9]+)/);
+  if(!m) m = t.match(/data-last-price="([0-9.]+)"/);
+  if(!m) throw new Error('Google 網頁搵唔到價，可能 Google 轉咗版面');
+  const p = parseFloat(m[1].replace(/,/g,''));
+  if(!p || p < 1 || p > 100) throw new Error('Google 價錢唔合理: '+m[1]);
+  return p;
+}
+async function tryOne(name, url, parser, isGet){
+  let txt=await fetchTimeout(url, 8000);
+  if(isGet){ txt=JSON.parse(txt).contents; }
+  return {price: parser(txt), source: name};
+}
+async function fetchPrice(){
+  const google='https://www.google.com/finance/quote/PCG:NYSE?hl=en';
+  const stooq='https://stooq.com/q/l/?s=pcg.us&f=sd2t2ohlcv&h&e=csv';
+  const yahoo='https://query1.finance.yahoo.com/v8/finance/chart/PCG';
+  const jobs=[
+    tryOne('Google Finance', 'https://api.allorigins.win/raw?url='+encodeURIComponent(google), parseGoogle, false),
+    tryOne('Google Finance (代理2)', 'https://corsproxy.io/?url='+encodeURIComponent(google), parseGoogle, false),
+    tryOne('Stooq + allorigins', 'https://api.allorigins.win/raw?url='+encodeURIComponent(stooq), parseStooq, false),
+    tryOne('Yahoo + allorigins', 'https://api.allorigins.win/get?url='+encodeURIComponent(yahoo), parseYahoo, true),
+    tryOne('Stooq 直連', stooq, parseStooq, false),
+  ];
+  return await Promise.any(jobs);
+}
+async function check(){
+  if(busy) return; busy=true;
+  try{
+    setStatus('攞緊價，先試 Google，再試 Stooq / Yahoo，每個最多等 8 秒...');
+    const r=await fetchPrice();
+    showPrice(r.price, r.source);
+  }catch(e){
+    document.getElementById('time').textContent=new Date().toLocaleTimeString('zh-HK');
+    setStatus('自動攞價失敗，60秒後再試\nGoogle / Yahoo / Stooq 全部都俾網絡 block 咗\n唔使驚：上面「手動輸入價」打返券商 App 睇到嘅價，一樣計到賺蝕同到價提醒');
+  }
+  busy=false;
+}
+check(); setInterval(check, 60000);
+</script></body></html>
