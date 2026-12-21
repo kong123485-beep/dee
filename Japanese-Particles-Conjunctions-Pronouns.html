@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日語助詞・連詞・代詞總表</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:#fff8e7;color:#1e2a5a;line-height:1.5;padding:16px}
+h1{text-align:center;font-size:28px;margin:8px 0 4px}.sub{text-align:center;color:#8a3324;margin-bottom:16px}
+input{width:100%;padding:12px 14px;font-size:17px;border:2px solid #d9c7a5;border-radius:12px;background:#fff;margin-bottom:14px}
+h2{background:#1e2a5a;color:#fff;padding:10px 14px;border-radius:12px;font-size:21px;margin:22px 0 10px}
+h3{color:#8a3324;margin:16px 0 8px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.card{background:#fff;border:1px solid #eadfc6;border-radius:12px;padding:10px;word-break:break-word}
+.jp{font-size:19px;font-weight:700;color:#8a3324}.zh{font-size:16px}.ko{font-size:16px;color:#1a6b4a;font-weight:600}.no{color:#999;font-size:13px}
+.row{background:#fff;border:1px solid #eadfc6;border-radius:12px;padding:10px 12px;margin:8px 0;word-break:break-word}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}h1{font-size:24px}}
+</style></head><body>
+<h1>日語助詞・連詞・代詞總表</h1><div class="sub">36 助詞 ・ 24 連詞 ・ 40 代詞<br>日文 ・ 中文 ・ <span style="color:#1a6b4a">한국어</span></div>
+<input id="q" placeholder="搜尋：例如 で / しかし / 這裡 / 에서" oninput="f()">
+<div id="app"></div>
+<script>
+const A=[["で","在…場所"],["の上で","在…之後"],["を越えて","越過…"],["から","從…；由…"],["の下で","在…之下"],["に沿って","沿著…"],["まで","到…；直到"],["以外","除…之外"],["に対して","對於…"],["と","和…一起；跟"],["の間に","在…期間"],["に関して","關於…"],["に","在…時間"],["の前に","在…之前"],["について","關於…"],["を","賓格；經過…"],["の後で","在…之後"],["によって","由…"],["が","主格；轉折"],["の近くに","在…附近"],["なしで","沒有…"],["の","的；所屬"],["の中で","在…之中"],["と一緒に","和…一起"],["へ","向…；往"],["の周りに","在…周圍"],["と比べて","和…相比"],["より","比…；從…"],["を通して","通過…"],["として","作為…"],["で","範圍；原因"],["を経て","經過…"],["と同時に","同時"],["と共に","和…一起"],["を離れて","離開…"],["と反対に","相反"]];
+const B=[["そして","而且；然後"],["ただし","不過"],["一方","（另一方面）"],["また","另外；還有"],["それに","（並且）"],["または","（或者）"],["しかし","但是"],["ところが","（然而）"],["それとも","（還是）"],["だから","所以"],["それでも","（即便如此）"],["したがって","（因此）"],["けれども","可是"],["もし","（如果）"],["そのため","（因此）"],["それで","因此"],["たとえ","（即使）"],["だが","（但是）"],["なぜなら","因為"],["なお","（另外）"],["でも","（不過）"],["あるいは","或者"],["さらに","（進一步）"],["つまり","（也就是說）"]];
+const C1=[["私／私を","我"],["彼／彼を","他"],["それ／それを","它"],["あなた／あなたを","你"],["彼女／彼女を","她"],["私たち／私たちを","我們"],["あなたたち／あなたたちを","你們"],["彼ら／彼らを","他們"]];
+const C2=[["私の／私のもの","我的"],["彼女の／彼女のもの","她的"],["あなたの／あなたのもの","你的"],["それの／それのもの","它的"],["あなたたちの／あなたたちのもの","你們的"],["彼らの／彼らのもの","他們的"]];
+const C3=[["これ／それ／あれ／どれ","這個／那個／那個／哪個"],["ここ／そこ／あそこ／どこ","這裡／那裡／那裡／哪裡"],["こちら／そちら／あちら／どちら","這邊／那邊／那邊／哪邊"],["この／その／あの／どの","這個的／那個的／那個的／哪個的"],["こんな／そんな／あんな／どんな","這樣的／那樣的／那樣的／怎樣的"],["こう／そう／ああ／どう","這樣／那樣／那樣／怎樣"]];
+const KO={"A": ["에서", "위에서 / ~한 후에", "넘어서", "에서 / 부터", "아래에서", "따라서", "까지", "이외에", "에 대해서", "와/과", "사이에 / 동안에", "에 관해서", "에 (시간)", "전에", "에 대해서", "을/를", "후에", "에 의해서", "이/가", "근처에", "없이", "의", "안에서", "와/과 함께", "으로/로", "주위에", "와/과 비교해서", "보다 / 에서", "통해서", "로서", "에서 / 때문에", "거쳐서", "와/과 동시에", "와/과 함께", "떠나서", "와/과 반대로"], "B": ["그리고", "다만", "한편", "또 / 또한", "게다가", "또는", "하지만", "그런데", "아니면", "그래서", "그래도", "따라서", "그렇지만", "만약", "그 때문에", "그래서", "설령", "그러나", "왜냐하면", "또한", "그래도 / 하지만", "혹은", "게다가 / 더욱", "즉"], "C1": ["나 / 저", "그", "그것", "당신 / 너", "그녀", "우리", "너희 / 당신들", "그들"], "C2": ["나의 / 내 것", "그녀의 / 그녀의 것", "당신의 / 당신의 것", "그것의 / 그것의 것", "너희의 / 너희의 것", "그들의 / 그들의 것"], "C3": ["이것 / 그것 / 저것 / 어느 것", "여기 / 거기 / 저기 / 어디", "이쪽 / 그쪽 / 저쪽 / 어느 쪽", "이 / 그 / 저 / 어느", "이런 / 그런 / 저런 / 어떤", "이렇게 / 그렇게 / 저렇게 / 어떻게"]};
+function cards(arr,key){return '<div class="grid">'+arr.map((x,i)=>`<div class="card item"><span class="no">${i+1}.</span> <span class="jp">${x[0]}</span><br><span class="zh">${x[1]}</span><br><span class="ko">🇰🇷 ${KO[key][i]}</span></div>`).join('')+'</div>'}
+function rows(arr,key){return arr.map((x,i)=>`<div class="row item"><span class="jp">${x[0]}</span> ： <span class="zh">${x[1]}</span><br><span class="ko">🇰🇷 ${KO[key][i]}</span></div>`).join('')}
+document.getElementById('app').innerHTML=
+'<h2>一、助詞（36個）</h2>'+cards(A,'A')+
+'<h2>二、連詞（24個）</h2>'+cards(B,'B')+
+'<h2>三、代詞（40個）</h2><h3>1. 人稱代詞（8對）</h3>'+cards(C1,'C1')+
+'<h3>2. 物主代詞（8對）</h3>'+rows(C2,'C2')+
+'<h3>3. 指示代詞（24個）</h3>'+rows(C3,'C3');
+function f(){let q=document.getElementById('q').value.trim();document.querySelectorAll('.item').forEach(e=>e.style.display=!q||e.textContent.includes(q)?'':'none')}
+</script></body></html>
