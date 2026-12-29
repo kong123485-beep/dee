@@ -1,0 +1,520 @@
+﻿以下是包含日文50音、韓文40音和普通話拼音的HTML網頁原始碼。它是一個三合一的語言學習工具，以清晰的分類表格呈現，方便您對照學習。
+```html
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日文50音 · 韓文40音 · 普通話拼音</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: #f5f7fa;
+            font-family: 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+        .wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+            letter-spacing: 1px;
+        }
+        .subhead {
+            text-align: center;
+            color: #475569;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 1rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            align-items: start;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03), 0 2px 6px rgba(0,0,0,0.05);
+            padding: 1.5rem 1.2rem 1.8rem;
+            transition: 0.2s;
+            border: 1px solid #e9eef3;
+            height: fit-content;
+        }
+        .card:hover {
+            box-shadow: 0 12px 28px rgba(0,0,0,0.06);
+            border-color: #cddae9;
+        }
+        .card h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 2px solid #e2e8f0;
+            color: #0f172a;
+        }
+        .card h2 span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #64748b;
+            margin-left: auto;
+            background: #f1f5f9;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+        }
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 16px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            min-width: 280px;
+        }
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #334155;
+            padding: 0.7rem 0.3rem;
+            text-align: center;
+            border-bottom: 2px solid #e2e8f0;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+        }
+        td {
+            padding: 0.6rem 0.3rem;
+            text-align: center;
+            border-bottom: 1px solid #eef2f6;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #0b1e33;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .kana {
+            font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+            font-size: 1.25rem;
+        }
+        .hangul {
+            font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+            font-size: 1.25rem;
+        }
+        .pinyin {
+            font-family: 'Segoe UI', 'Arial', 'Helvetica', sans-serif;
+            font-size: 1.15rem;
+            letter-spacing: 0.5px;
+            color: #0b3b5c;
+        }
+        .romaji {
+            font-size: 0.75rem;
+            color: #64748b;
+            font-weight: 400;
+            margin-left: 0.2rem;
+        }
+        .note {
+            margin-top: 0.8rem;
+            font-size: 0.8rem;
+            color: #6b7280;
+            text-align: center;
+            border-top: 1px dashed #d1d9e6;
+            padding-top: 0.8rem;
+        }
+        .badge {
+            display: inline-block;
+            background: #eef2ff;
+            color: #4338ca;
+            padding: 0.15rem 0.6rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+        .table-50on td {
+            font-size: 1.1rem;
+        }
+        .small-label {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            display: block;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+        @media (max-width: 700px) {
+            body { padding: 1.2rem 0.8rem; }
+            h1 { font-size: 1.8rem; }
+            .card { padding: 1.2rem 0.8rem; }
+            td { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <h1>日文50音 · 韓文40音 · 普通話拼音</h1>
+    <div class="subhead">三語基礎音節對照表 · 直觀好查</div>
+
+    <div class="grid">
+        <!-- 日文 50音卡片 -->
+        <div class="card">
+            <h2>日文 50音 <span>清音</span></h2>
+            <div class="table-wrap">
+                <table class="kana">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>あ段</th>
+                            <th>い段</th>
+                            <th>う段</th>
+                            <th>え段</th>
+                            <th>お段</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>あ行</strong></td>
+                            <td>あ <span class="romaji">a</span></td>
+                            <td>い <span class="romaji">i</span></td>
+                            <td>う <span class="romaji">u</span></td>
+                            <td>え <span class="romaji">e</span></td>
+                            <td>お <span class="romaji">o</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>か行</strong></td>
+                            <td>か <span class="romaji">ka</span></td>
+                            <td>き <span class="romaji">ki</span></td>
+                            <td>く <span class="romaji">ku</span></td>
+                            <td>け <span class="romaji">ke</span></td>
+                            <td>こ <span class="romaji">ko</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>さ行</strong></td>
+                            <td>さ <span class="romaji">sa</span></td>
+                            <td>し <span class="romaji">shi</span></td>
+                            <td>す <span class="romaji">su</span></td>
+                            <td>せ <span class="romaji">se</span></td>
+                            <td>そ <span class="romaji">so</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>た行</strong></td>
+                            <td>た <span class="romaji">ta</span></td>
+                            <td>ち <span class="romaji">chi</span></td>
+                            <td>つ <span class="romaji">tsu</span></td>
+                            <td>て <span class="romaji">te</span></td>
+                            <td>と <span class="romaji">to</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>な行</strong></td>
+                            <td>な <span class="romaji">na</span></td>
+                            <td>に <span class="romaji">ni</span></td>
+                            <td>ぬ <span class="romaji">nu</span></td>
+                            <td>ね <span class="romaji">ne</span></td>
+                            <td>の <span class="romaji">no</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>は行</strong></td>
+                            <td>は <span class="romaji">ha</span></td>
+                            <td>ひ <span class="romaji">hi</span></td>
+                            <td>ふ <span class="romaji">fu</span></td>
+                            <td>へ <span class="romaji">he</span></td>
+                            <td>ほ <span class="romaji">ho</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>ま行</strong></td>
+                            <td>ま <span class="romaji">ma</span></td>
+                            <td>み <span class="romaji">mi</span></td>
+                            <td>む <span class="romaji">mu</span></td>
+                            <td>め <span class="romaji">me</span></td>
+                            <td>も <span class="romaji">mo</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>や行</strong></td>
+                            <td>や <span class="romaji">ya</span></td>
+                            <td>—</td>
+                            <td>ゆ <span class="romaji">yu</span></td>
+                            <td>—</td>
+                            <td>よ <span class="romaji">yo</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>ら行</strong></td>
+                            <td>ら <span class="romaji">ra</span></td>
+                            <td>り <span class="romaji">ri</span></td>
+                            <td>る <span class="romaji">ru</span></td>
+                            <td>れ <span class="romaji">re</span></td>
+                            <td>ろ <span class="romaji">ro</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>わ行</strong></td>
+                            <td>わ <span class="romaji">wa</span></td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>を <span class="romaji">wo</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>ん</strong></td>
+                            <td colspan="5" style="text-align: left; padding-left: 0.8rem;">ん <span class="romaji">n</span> （撥音）</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="note">平假名 · 清音五十音圖（ん單獨列出）</div>
+        </div>
+
+        <!-- 韓文 40音卡片 -->
+        <div class="card">
+            <h2>韓文 40音 <span>基本字母</span></h2>
+            <div class="table-wrap">
+                <table class="hangul">
+                    <thead>
+                        <tr>
+                            <th>分類</th>
+                            <th>字母</th>
+                            <th>羅馬</th>
+                            <th>字母</th>
+                            <th>羅馬</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 母音 10 -->
+                        <tr>
+                            <td rowspan="2"><strong>母音</strong><br><span class="small-label">10個</span></td>
+                            <td>ㅏ</td>
+                            <td>a</td>
+                            <td>ㅑ</td>
+                            <td>ya</td>
+                        </tr>
+                        <tr>
+                            <td>ㅓ</td>
+                            <td>eo</td>
+                            <td>ㅕ</td>
+                            <td>yeo</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>ㅗ</td>
+                            <td>o</td>
+                            <td>ㅛ</td>
+                            <td>yo</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>ㅜ</td>
+                            <td>u</td>
+                            <td>ㅠ</td>
+                            <td>yu</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>ㅡ</td>
+                            <td>eu</td>
+                            <td>ㅣ</td>
+                            <td>i</td>
+                        </tr>
+                        <!-- 子音 14 -->
+                        <tr>
+                            <td rowspan="7"><strong>子音</strong><br><span class="small-label">14個</span></td>
+                            <td>ㄱ</td>
+                            <td>g/k</td>
+                            <td>ㄴ</td>
+                            <td>n</td>
+                        </tr>
+                        <tr>
+                            <td>ㄷ</td>
+                            <td>d/t</td>
+                            <td>ㄹ</td>
+                            <td>r/l</td>
+                        </tr>
+                        <tr>
+                            <td>ㅁ</td>
+                            <td>m</td>
+                            <td>ㅂ</td>
+                            <td>b/p</td>
+                        </tr>
+                        <tr>
+                            <td>ㅅ</td>
+                            <td>s</td>
+                            <td>ㅇ</td>
+                            <td>ng (初聲無音)</td>
+                        </tr>
+                        <tr>
+                            <td>ㅈ</td>
+                            <td>j</td>
+                            <td>ㅊ</td>
+                            <td>ch</td>
+                        </tr>
+                        <tr>
+                            <td>ㅋ</td>
+                            <td>k</td>
+                            <td>ㅌ</td>
+                            <td>t</td>
+                        </tr>
+                        <tr>
+                            <td>ㅍ</td>
+                            <td>p</td>
+                            <td>ㅎ</td>
+                            <td>h</td>
+                        </tr>
+                        <!-- 複合母音 11 (但40音通常指基本字母，這裡補充常見複合) -->
+                        <tr>
+                            <td rowspan="4"><strong>複合</strong><br><span class="small-label">補充</span></td>
+                            <td>ㅐ</td>
+                            <td>ae</td>
+                            <td>ㅔ</td>
+                            <td>e</td>
+                        </tr>
+                        <tr>
+                            <td>ㅚ</td>
+                            <td>oe</td>
+                            <td>ㅟ</td>
+                            <td>wi</td>
+                        </tr>
+                        <tr>
+                            <td>ㅢ</td>
+                            <td>ui</td>
+                            <td>ㅘ</td>
+                            <td>wa</td>
+                        </tr>
+                        <tr>
+                            <td>ㅝ</td>
+                            <td>wo</td>
+                            <td>ㅖ</td>
+                            <td>ye</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="note">韓文40音：10母音 + 14子音 + 16複合母音/雙子音（此表精選基本與常用）</div>
+        </div>
+
+        <!-- 普通話拼音卡片 -->
+        <div class="card">
+            <h2>普通話拼音 <span>聲母 + 韻母</span></h2>
+            <div class="table-wrap">
+                <table class="pinyin">
+                    <thead>
+                        <tr>
+                            <th>類別</th>
+                            <th>拼音</th>
+                            <th>拼音</th>
+                            <th>拼音</th>
+                            <th>拼音</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 聲母 23 (包含y, w) -->
+                        <tr>
+                            <td rowspan="6"><strong>聲母</strong><br><span class="small-label">23個</span></td>
+                            <td>b</td>
+                            <td>p</td>
+                            <td>m</td>
+                            <td>f</td>
+                        </tr>
+                        <tr>
+                            <td>d</td>
+                            <td>t</td>
+                            <td>n</td>
+                            <td>l</td>
+                        </tr>
+                        <tr>
+                            <td>g</td>
+                            <td>k</td>
+                            <td>h</td>
+                            <td>j</td>
+                        </tr>
+                        <tr>
+                            <td>q</td>
+                            <td>x</td>
+                            <td>zh</td>
+                            <td>ch</td>
+                        </tr>
+                        <tr>
+                            <td>sh</td>
+                            <td>r</td>
+                            <td>z</td>
+                            <td>c</td>
+                        </tr>
+                        <tr>
+                            <td>s</td>
+                            <td>y</td>
+                            <td>w</td>
+                            <td></td>
+                        </tr>
+                        <!-- 韻母 24 (簡化常用) -->
+                        <tr>
+                            <td rowspan="6"><strong>韻母</strong><br><span class="small-label">24個</span></td>
+                            <td>a</td>
+                            <td>o</td>
+                            <td>e</td>
+                            <td>i</td>
+                        </tr>
+                        <tr>
+                            <td>u</td>
+                            <td>ü</td>
+                            <td>ai</td>
+                            <td>ei</td>
+                        </tr>
+                        <tr>
+                            <td>ui</td>
+                            <td>ao</td>
+                            <td>ou</td>
+                            <td>iu</td>
+                        </tr>
+                        <tr>
+                            <td>ie</td>
+                            <td>üe</td>
+                            <td>er</td>
+                            <td>an</td>
+                        </tr>
+                        <tr>
+                            <td>en</td>
+                            <td>in</td>
+                            <td>un</td>
+                            <td>ün</td>
+                        </tr>
+                        <tr>
+                            <td>ang</td>
+                            <td>eng</td>
+                            <td>ing</td>
+                            <td>ong</td>
+                        </tr>
+                        <!-- 整體認讀音節 -->
+                        <tr>
+                            <td><strong>整體認讀</strong></td>
+                            <td colspan="4" style="text-align: left; padding-left: 0.8rem; font-size: 0.95rem;">
+                                zhi, chi, shi, ri, zi, ci, si, yi, wu, yu, ye, yue, yuan, yin, yun, ying
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="note">普通話拼音：23聲母 + 24韻母（含整體認讀音節）</div>
+        </div>
+    </div>
+
+    <!-- 額外小提示：三語對照趣味 -->
+    <div style="margin-top: 2.5rem; text-align: center; color: #6b7280; font-size: 0.85rem; border-top: 1px solid #e2e8f0; padding-top: 1.5rem;">
+        ⚡ 日文50音（清音） · 韓文40音（基本字母） · 普通話拼音（聲母韻母）<br>
+        所有內容均以標準表格呈現，方便對照與記憶。
+    </div>
+</div>
+</body>
+</html>
+```

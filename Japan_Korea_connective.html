@@ -1,0 +1,376 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日語・韓語 連接詞對照表</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --line:#e5e7eb;
+    --jp:#d63a4a; --kr:#2f6bd8; --txt:#1f2430; --muted:#6b7280;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    background:var(--bg); color:var(--txt); line-height:1.6;
+  }
+  header{
+    background:linear-gradient(135deg,#d63a4a 0%,#8e3fd6 50%,#2f6bd8 100%);
+    color:#fff; padding:32px 20px 26px; text-align:center;
+  }
+  header h1{margin:0 0 6px; font-size:1.6rem;}
+  header p{margin:0; opacity:.9; font-size:.95rem;}
+
+  .tools{
+    max-width:1100px; margin:-18px auto 0; padding:0 16px;
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:14px 16px; box-shadow:0 6px 20px rgba(0,0,0,.06);
+  }
+  .tools input{
+    flex:1 1 220px; min-width:180px; padding:10px 14px;
+    border:1px solid var(--line); border-radius:10px; font-size:.95rem;
+    outline:none;
+  }
+  .tools input:focus{border-color:#8e3fd6; box-shadow:0 0 0 3px rgba(142,63,214,.15);}
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--muted);
+    padding:7px 14px; border-radius:999px; font-size:.85rem; transition:.15s;
+  }
+  .chip:hover{border-color:#8e3fd6; color:#8e3fd6;}
+  .chip.active{background:#8e3fd6; border-color:#8e3fd6; color:#fff;}
+
+  main{max-width:1100px; margin:24px auto 60px; padding:0 16px;}
+  h2.group{
+    font-size:1.05rem; margin:28px 0 12px; color:#374151;
+    display:flex; align-items:center; gap:8px;
+  }
+  h2.group::before{
+    content:""; width:5px; height:18px; border-radius:3px;
+    background:linear-gradient(#d63a4a,#2f6bd8);
+  }
+  .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:14px;}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:14px 16px 12px; box-shadow:0 2px 6px rgba(0,0,0,.04);
+    transition:.18s; position:relative; overflow:hidden;
+  }
+  .card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px;}
+  .card.jp::before{background:var(--jp);}
+  .card.kr::before{background:var(--kr);}
+  .card:hover{transform:translateY(-2px); box-shadow:0 8px 22px rgba(0,0,0,.09);}
+
+  .word{font-size:1.5rem; font-weight:700; margin-bottom:2px; padding-right:60px;}
+  .card.jp .word{color:var(--jp);}
+  .card.kr .word{color:var(--kr);}
+  .romaji{font-size:.82rem; color:var(--muted); letter-spacing:.4px;}
+  .meaning{margin:8px 0 6px; font-size:1rem; font-weight:600;}
+  .ex{font-size:.88rem; color:#4b5563; background:#faf9ff; border-radius:10px; padding:8px 10px; margin-top:6px;}
+  .ex-line{display:flex; align-items:flex-start; gap:8px;}
+  .ex-line span{flex:1;}
+  .zh{display:block; color:var(--muted); margin-top:5px; font-size:.82rem;}
+
+  .speak-btn{
+    flex:0 0 auto; cursor:pointer; border:1px solid var(--line); background:#fff;
+    border-radius:8px; font-size:.9rem; line-height:1; padding:6px 8px;
+    transition:.15s; color:#6b7280;
+  }
+  .speak-btn:hover{background:#f3f0ff; border-color:#8e3fd6; color:#8e3fd6;}
+  .speak-btn.speaking{background:#8e3fd6; border-color:#8e3fd6; color:#fff;}
+
+  .tag{
+    position:absolute; right:10px; top:10px; font-size:.7rem; font-weight:600;
+    padding:3px 9px; border-radius:999px; color:#fff;
+  }
+  .card.jp .tag{background:var(--jp);}
+  .card.kr .tag{background:var(--kr);}
+
+  .empty{text-align:center; color:var(--muted); padding:40px 0; display:none;}
+  footer{text-align:center; color:var(--muted); font-size:.82rem; padding:20px 16px 40px;}
+  footer .warn{display:block; margin-top:6px; font-size:.78rem; color:#9ca3af;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>日語・韓語 連接詞對照表</h1>
+  <p>日韓接續詞 · 讀音 · 中文意思 · 例句發音</p>
+</header>
+
+<div class="tools">
+  <input id="search" type="text" placeholder="搜尋連接詞、意思或例句…">
+  <div class="chips" id="langChips">
+    <button class="chip active" data-lang="all">全部</button>
+    <button class="chip" data-lang="jp">日語</button>
+    <button class="chip" data-lang="kr">韓語</button>
+  </div>
+  <div class="chips" id="catChips">
+    <button class="chip active" data-cat="all">全部類別</button>
+    <button class="chip" data-cat="add">添加・並列</button>
+    <button class="chip" data-cat="contrast">轉折</button>
+    <button class="chip" data-cat="cause">因果</button>
+    <button class="chip" data-cat="choice">選擇</button>
+    <button class="chip" data-cat="rephrase">換言・總結</button>
+  </div>
+</div>
+
+<main>
+  <div id="list"></div>
+  <div class="empty" id="empty">找不到符合條件的連接詞 🥲</div>
+</main>
+
+<footer>
+  資料為日語及韓語常用接續詞整理，僅供學習參考。
+  <span class="warn">發音功能使用瀏覽器內建語音合成，實際聲音依裝置及系統語音包而定。</span>
+</footer>
+
+<script>
+const DATA = [
+  /* ================= 日語 ================= */
+  // 添加・並列
+  {lang:"jp",cat:"add",word:"そして",romaji:"soshite",mean:"然後；而且",
+   ex:"朝ごはんを食べた。そして、学校へ行った。",zh:"吃了早餐。然後去了學校。"},
+  {lang:"jp",cat:"add",word:"また",romaji:"mata",mean:"又；另外（書面）",
+   ex:"彼は社長であり、また作家でもある。",zh:"他是社長，同時也是作家。"},
+  {lang:"jp",cat:"add",word:"それに",romaji:"soreni",mean:"而且；再加上",
+   ex:"この店は安い。それに、おいしい。",zh:"這間店便宜。而且還很好吃。"},
+  {lang:"jp",cat:"add",word:"さらに",romaji:"sara ni",mean:"更進一步；再者",
+   ex:"さらに詳しく説明します。",zh:"我會再進一步詳細說明。"},
+  {lang:"jp",cat:"add",word:"しかも",romaji:"shikamo",mean:"而且；何況",
+   ex:"彼は若い。しかも、頭がいい。",zh:"他很年輕。而且又聰明。"},
+  {lang:"jp",cat:"add",word:"および",romaji:"oyobi",mean:"以及（書面、正式）",
+   ex:"氏名および住所を書いてください。",zh:"請寫上姓名以及住址。"},
+
+  // 轉折
+  {lang:"jp",cat:"contrast",word:"しかし",romaji:"shikashi",mean:"但是（書面、正式）",
+   ex:"努力した。しかし、失敗した。",zh:"努力過了。但是失敗了。"},
+  {lang:"jp",cat:"contrast",word:"けれども",romaji:"keredomo",mean:"但是（較委婉）",
+   ex:"安いけれども、品質はいい。",zh:"雖然便宜，但品質不錯。"},
+  {lang:"jp",cat:"contrast",word:"ところが",romaji:"tokoroga",mean:"然而（出乎意料）",
+   ex:"出かけようとした。ところが、雨が降った。",zh:"正想出門。沒想到下雨了。"},
+  {lang:"jp",cat:"contrast",word:"ただし",romaji:"tadashi",mean:"不過；但（附加條件）",
+   ex:"入場は無料。ただし、予約が必要だ。",zh:"入場免費。不過需要預約。"},
+  {lang:"jp",cat:"contrast",word:"でも",romaji:"demo",mean:"可是（口語）",
+   ex:"高い。でも、買いたい。",zh:"很貴。可是我想買。"},
+  {lang:"jp",cat:"contrast",word:"だが",romaji:"daga",mean:"但；然而（文章體）",
+   ex:"彼は来る。だが、遅れるだろう。",zh:"他會來。但大概會遲到。"},
+
+  // 因果
+  {lang:"jp",cat:"cause",word:"だから",romaji:"dakara",mean:"所以（口語）",
+   ex:"寒い。だから、コートを着る。",zh:"很冷。所以穿大衣。"},
+  {lang:"jp",cat:"cause",word:"それで",romaji:"sorede",mean:"因此；於是",
+   ex:"雨が降った。それで、試合は中止になった。",zh:"下雨了。於是比賽取消了。"},
+  {lang:"jp",cat:"cause",word:"したがって",romaji:"shitagatte",mean:"因此（書面、邏輯）",
+   ex:"証拠がある。したがって、彼は有罪だ。",zh:"有證據。因此他有罪。"},
+  {lang:"jp",cat:"cause",word:"なぜなら",romaji:"nazenara",mean:"因為（後接原因）",
+   ex:"行けません。なぜなら、用事があるからです。",zh:"去不了。因為有事。"},
+  {lang:"jp",cat:"cause",word:"そのため",romaji:"sono tame",mean:"因此；為此",
+   ex:"台風が来た。そのため、飛行機は欠航した。",zh:"颱風來了。為此航班取消了。"},
+  {lang:"jp",cat:"cause",word:"ですから",romaji:"desukara",mean:"所以（禮貌體）",
+   ex:"寒いです。ですから、コートを着てください。",zh:"很冷。所以請穿大衣。"},
+
+  // 選擇
+  {lang:"jp",cat:"choice",word:"または",romaji:"matawa",mean:"或者（書面）",
+   ex:"鉛筆またはボールペンで書いてください。",zh:"請用鉛筆或原子筆書寫。"},
+  {lang:"jp",cat:"choice",word:"それとも",romaji:"soretomo",mean:"還是（二選一疑問）",
+   ex:"コーヒー、それとも紅茶？",zh:"咖啡，還是紅茶？"},
+  {lang:"jp",cat:"choice",word:"あるいは",romaji:"aruiwa",mean:"或者；也許",
+   ex:"あるいは彼が来るかもしれない。",zh:"也許他會來。"},
+  {lang:"jp",cat:"choice",word:"もしくは",romaji:"moshikuwa",mean:"或者（書面、正式）",
+   ex:"現金もしくはカードで払えます。",zh:"可以用現金或者信用卡付款。"},
+
+  // 換言・總結
+  {lang:"jp",cat:"rephrase",word:"つまり",romaji:"tsumari",mean:"也就是說",
+   ex:"彼は来ない。つまり、中止だ。",zh:"他不來。也就是說，取消了。"},
+  {lang:"jp",cat:"rephrase",word:"要するに",romaji:"yōsuru ni",mean:"總而言之",
+   ex:"要するに、時間が足りないのだ。",zh:"總而言之，就是時間不夠。"},
+  {lang:"jp",cat:"rephrase",word:"すなわち",romaji:"sunawachi",mean:"即；換言之（書面）",
+   ex:"彼の父、すなわち社長が来た。",zh:"他的父親，即社長來了。"},
+  {lang:"jp",cat:"rephrase",word:"結局",romaji:"kekkyoku",mean:"結果；到頭來",
+   ex:"結局、彼が正しかった。",zh:"到頭來，他是對的。"},
+  {lang:"jp",cat:"rephrase",word:"いわゆる",romaji:"iwayuru",mean:"所謂的",
+   ex:"これがいわゆる「働き方改革」だ。",zh:"這就是所謂的「工作方式改革」。"},
+
+  /* ================= 韓語 ================= */
+  // 添加・並列
+  {lang:"kr",cat:"add",word:"그리고",romaji:"geurigo",mean:"然後；而且",
+   ex:"밥을 먹었다. 그리고 학교에 갔다.",zh:"吃了飯。然後去了學校。"},
+  {lang:"kr",cat:"add",word:"또한",romaji:"ttohan",mean:"另外；而且（書面）",
+   ex:"그는 사장이며 또한 작가이다.",zh:"他是社長，同時也是作家。"},
+  {lang:"kr",cat:"add",word:"게다가",romaji:"gedaga",mean:"而且；再加上",
+   ex:"이 가게는 싸다. 게다가 맛있다.",zh:"這間店便宜。而且還好吃。"},
+  {lang:"kr",cat:"add",word:"및",romaji:"mit",mean:"以及；及（書面）",
+   ex:"이름 및 주소를 써 주세요.",zh:"請寫上姓名以及住址。"},
+  {lang:"kr",cat:"add",word:"더욱이",romaji:"deougui",mean:"更甚者；而且",
+   ex:"비가 왔다. 더욱이 바람도 불었다.",zh:"下雨了。而且還颳風。"},
+  {lang:"kr",cat:"add",word:"심지어",romaji:"simjieo",mean:"甚至",
+   ex:"그는 심지어 울었다.",zh:"他甚至哭了。"},
+
+  // 轉折
+  {lang:"kr",cat:"contrast",word:"그러나",romaji:"geureona",mean:"但是（書面、正式）",
+   ex:"노력했다. 그러나 실패했다.",zh:"努力過了。但是失敗了。"},
+  {lang:"kr",cat:"contrast",word:"하지만",romaji:"hajiman",mean:"但是（口語常用）",
+   ex:"비가 왔다. 하지만 갔다.",zh:"下雨了。但還是去了。"},
+  {lang:"kr",cat:"contrast",word:"그런데",romaji:"geureonde",mean:"可是；不過（轉話題）",
+   ex:"그런데, 어디 가?",zh:"可是，你要去哪裡？"},
+  {lang:"kr",cat:"contrast",word:"그렇지만",romaji:"geureochiman",mean:"不過；雖然如此",
+   ex:"비싸다. 그렇지만 사고 싶다.",zh:"很貴。不過我想買。"},
+  {lang:"kr",cat:"contrast",word:"다만",romaji:"daman",mean:"只是；不過（附條件）",
+   ex:"입장은 무료다. 다만 예약이 필요하다.",zh:"入場免費。只是需要預約。"},
+  {lang:"kr",cat:"contrast",word:"반면에",romaji:"banmyeone",mean:"相反地；另一方面",
+   ex:"형은 키가 크다. 반면에 동생은 작다.",zh:"哥哥個子高。相反地弟弟個子矮。"},
+
+  // 因果
+  {lang:"kr",cat:"cause",word:"그래서",romaji:"geuraeseo",mean:"所以（口語）",
+   ex:"추워요. 그래서 코트를 입어요.",zh:"很冷。所以穿大衣。"},
+  {lang:"kr",cat:"cause",word:"그러므로",romaji:"geureomeuro",mean:"因此（書面）",
+   ex:"증거가 있다. 그러므로 그는 유죄다.",zh:"有證據。因此他有罪。"},
+  {lang:"kr",cat:"cause",word:"따라서",romaji:"ttaraseo",mean:"因此；從而",
+   ex:"따라서 이 결론은 옳다.",zh:"因此這個結論是對的。"},
+  {lang:"kr",cat:"cause",word:"왜냐하면",romaji:"waenyahamyeon",mean:"因為（後接原因）",
+   ex:"못 가요. 왜냐하면 일이 있어요.",zh:"去不了。因為有事。"},
+  {lang:"kr",cat:"cause",word:"그러니까",romaji:"geureonikka",mean:"所以嘛；因此（口語）",
+   ex:"늦었어요. 그러니까 택시를 탔어요.",zh:"遲了。所以才坐的士。"},
+  {lang:"kr",cat:"cause",word:"그 결과",romaji:"geu gyeolgwa",mean:"結果；其結果",
+   ex:"태풍이 왔다. 그 결과 비행기가 결항했다.",zh:"颱風來了。結果航班取消了。"},
+
+  // 選擇
+  {lang:"kr",cat:"choice",word:"또는",romaji:"ttoneun",mean:"或者（書面）",
+   ex:"연필 또는 볼펜으로 쓰세요.",zh:"請用鉛筆或原子筆書寫。"},
+  {lang:"kr",cat:"choice",word:"아니면",romaji:"animyeon",mean:"還是；不然",
+   ex:"커피, 아니면 차?",zh:"咖啡，還是茶？"},
+  {lang:"kr",cat:"choice",word:"혹은",romaji:"hogeun",mean:"或是；抑或",
+   ex:"현금 혹은 카드로 낼 수 있다.",zh:"可以用現金或是信用卡付款。"},
+  {lang:"kr",cat:"choice",word:"그렇지 않으면",romaji:"geureochi aneumyeon",mean:"否則；不然的話",
+   ex:"지금 출발하세요. 그렇지 않으면 늦어요.",zh:"現在就出發吧。否則會遲到。"},
+
+  // 換言・總結
+  {lang:"kr",cat:"rephrase",word:"즉",romaji:"jeuk",mean:"即；也就是說",
+   ex:"그는 안 온다. 즉, 취소다.",zh:"他不來。也就是說，取消了。"},
+  {lang:"kr",cat:"rephrase",word:"요컨대",romaji:"yokeondae",mean:"總而言之",
+   ex:"요컨대 시간이 부족하다.",zh:"總而言之，就是時間不夠。"},
+  {lang:"kr",cat:"rephrase",word:"다시 말하면",romaji:"dasi malhamyeon",mean:"換句話說",
+   ex:"다시 말하면, 그는 천재다.",zh:"換句話說，他是天才。"},
+  {lang:"kr",cat:"rephrase",word:"결국",romaji:"gyeolguk",mean:"結果；到頭來",
+   ex:"결국 그가 옳았다.",zh:"到頭來，他是對的。"},
+  {lang:"kr",cat:"rephrase",word:"말하자면",romaji:"malhajamyeon",mean:"可以說；也就是說",
+   ex:"말하자면, 그는 산 증인이다.",zh:"可以說，他就是活生生的證人。"}
+];
+
+const CAT_NAME = {add:"添加・並列",contrast:"轉折",cause:"因果",choice:"選擇",rephrase:"換言・總結"};
+const listEl = document.getElementById("list");
+const emptyEl = document.getElementById("empty");
+
+let state = {lang:"all", cat:"all", q:""};
+
+/* ---------- 發音 ---------- */
+let speakingBtn = null;
+
+function speak(btn, text, lang){
+  if(!("speechSynthesis" in window)){
+    alert("抱歉，你的瀏覽器不支援語音朗讀功能。");
+    return;
+  }
+  window.speechSynthesis.cancel();
+
+  if(speakingBtn) speakingBtn.classList.remove("speaking");
+
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang === "jp" ? "ja-JP" : "ko-KR";
+  u.rate = 0.9;
+
+  const voices = window.speechSynthesis.getVoices();
+  const match = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(u.lang.toLowerCase().slice(0,2)));
+  if(match) u.voice = match;
+
+  u.onstart = () => { btn.classList.add("speaking"); speakingBtn = btn; };
+  u.onend = u.onerror = () => { btn.classList.remove("speaking"); if(speakingBtn === btn) speakingBtn = null; };
+
+  window.speechSynthesis.speak(u);
+}
+
+if("speechSynthesis" in window){
+  // 預先載入語音清單（部分瀏覽器非同步載入）
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+
+/* ---------- 渲染 ---------- */
+function render(){
+  const q = state.q.trim().toLowerCase();
+  const items = DATA.filter(d=>{
+    if(state.lang !== "all" && d.lang !== state.lang) return false;
+    if(state.cat !== "all" && d.cat !== state.cat) return false;
+    if(q){
+      const hay = (d.word + d.romaji + d.mean + d.ex + d.zh).toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  listEl.innerHTML = "";
+  emptyEl.style.display = items.length ? "none" : "block";
+  if(!items.length) return;
+
+  const groups = {};
+  items.forEach(d => { (groups[d.cat] = groups[d.cat] || []).push(d); });
+
+  Object.keys(CAT_NAME).forEach(cat=>{
+    if(!groups[cat]) return;
+    const h = document.createElement("h2");
+    h.className = "group";
+    h.textContent = CAT_NAME[cat];
+    listEl.appendChild(h);
+
+    const grid = document.createElement("div");
+    grid.className = "cards";
+
+    groups[cat].forEach(d=>{
+      const card = document.createElement("div");
+      card.className = "card " + d.lang;
+      card.innerHTML = `
+        <span class="tag">${d.lang === "jp" ? "日語" : "韓語"}</span>
+        <div class="word">${d.word}</div>
+        <div class="romaji">${d.romaji}</div>
+        <div class="meaning">${d.mean}</div>
+        <div class="ex">
+          <div class="ex-line">
+            <span>${d.ex}</span>
+            <button class="speak-btn" type="button" title="朗讀例句" aria-label="朗讀例句">🔊</button>
+          </div>
+          <span class="zh">${d.zh}</span>
+        </div>
+      `;
+      const btn = card.querySelector(".speak-btn");
+      btn.addEventListener("click", () => speak(btn, d.ex, d.lang));
+      grid.appendChild(card);
+    });
+
+    listEl.appendChild(grid);
+  });
+}
+
+/* ---------- 事件 ---------- */
+document.getElementById("search").addEventListener("input", e=>{
+  state.q = e.target.value; render();
+});
+
+document.getElementById("langChips").addEventListener("click", e=>{
+  if(!e.target.dataset.lang) return;
+  document.querySelectorAll("#langChips .chip").forEach(c=>c.classList.remove("active"));
+  e.target.classList.add("active");
+  state.lang = e.target.dataset.lang; render();
+});
+
+document.getElementById("catChips").addEventListener("click", e=>{
+  if(!e.target.dataset.cat) return;
+  document.querySelectorAll("#catChips .chip").forEach(c=>c.classList.remove("active"));
+  e.target.classList.add("active");
+  state.cat = e.target.dataset.cat; render();
+});
+
+render();
+</script>
+</body>
+</html>
